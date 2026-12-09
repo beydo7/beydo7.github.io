@@ -10,24 +10,32 @@
 <link rel="icon" href="../img/avatar.png">
 <style>
 @font-face { font-family: Russo; src: url(../fonts/russo-one.woff2) format('woff2'); }
+@font-face { font-family: Stencil; src: url(../fonts/saira-stencil-one-latin-400-normal.woff2) format('woff2'); }
 @font-face { font-family: Barlow; src: url(../fonts/barlow-condensed-latin-600-normal.woff2) format('woff2'); font-weight: 600; }
 * { box-sizing: border-box; }
-body { margin: 0; min-height: 100vh; background: #0b0908 radial-gradient(ellipse at top, #3a1410 0%, #0b0908 60%) no-repeat; color: #ece2c8; font: 600 18px/1.4 Barlow, system-ui, sans-serif; display: flex; justify-content: center; }
-main { width: min(460px, 92vw); padding: 56px 0 40px; text-align: center; }
-h1 { font: 56px/1 Russo, sans-serif; margin: 0; letter-spacing: .02em; }
+body { overflow-x: hidden; margin: 0; min-height: 100vh; background: linear-gradient(180deg, rgba(23,20,26,.2) 0px, #17141a 420px) , url(../img/hh/hero.jpg) center top / auto 520px no-repeat, #17141a; color: #ece2c8; font: 600 18px/1.4 Barlow, system-ui, sans-serif; display: flex; justify-content: center; }
+main { width: min(460px, 92vw); padding: 170px 0 40px; text-align: center; }
+.logo { display: inline-grid; line-height: .86; padding: 8px 14px 9px; background: #efe3cc; color: #0a090b; rotate: -3deg; box-shadow: 5px 6px 0 #0a090b; text-decoration: none; margin-bottom: 26px; position: relative; }
+.logo b { font: 400 22px Russo, sans-serif; } .logo i { font: 400 14px Russo, sans-serif; font-style: normal; color: #cf2629; letter-spacing: .07em; }
+.logo span { position: absolute; right: -22px; top: -12px; font: 400 12px Russo, sans-serif; background: #e8b545; padding: 2px 6px; border: 2px solid #0a090b; rotate: 9deg; }
+.tape { margin: 26px -8vw 8px; padding: 10px 0; background: repeating-linear-gradient(-45deg, #e8b545 0 26px, #0a090b 26px 52px); rotate: -2deg; border-block: 3px solid #0a090b; }
+.tape span { font: 400 20px Stencil, sans-serif; background: #e8b545; color: #0a090b; padding: 6px 18px 4px; letter-spacing: .05em; }
+h1 { font: 64px/1 Russo, sans-serif; margin: 0; letter-spacing: .02em; text-shadow: 5px 5px 0 #0a090b; }
 h1 b { color: #e0362c; font-weight: inherit; }
 .sub { color: #b9ad92; margin: 10px 0 30px; letter-spacing: .06em; text-transform: uppercase; font-size: 15px; }
-a.l { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; margin: 12px 0; border: 2px solid #3a2f26; background: #15110e; color: #ece2c8; text-decoration: none; text-transform: uppercase; letter-spacing: .06em; text-align: left; transition: transform .15s, border-color .15s; }
+a.l { box-shadow: 5px 5px 0 #0a090b; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; margin: 12px 0; border: 2px solid #3a2f26; background: #15110e; color: #ece2c8; text-decoration: none; text-transform: uppercase; letter-spacing: .06em; text-align: left; transition: transform .15s, border-color .15s; }
 a.l:hover { transform: translateY(-2px); border-color: #e0aa45; }
 a.l small { display: block; color: #9c917a; font-size: 13px; text-transform: none; letter-spacing: 0; }
-a.l.main { background: linear-gradient(180deg, #ffe36e, #ffb800); color: #111; border-color: #000; font-size: 21px; }
+a.l.main { background: #e8b545; color: #0a090b; border: 3px solid #0a090b; font-size: 22px; }
 a.l.main small { color: #3a2c00; }
 footer { margin-top: 28px; color: #6f6656; font-size: 13px; }
 footer a { color: #9c917a; }
 </style>
 </head><body><main>
+<a class="logo" href="../"><b>HITBOX</b><i>HOOLIGANS</i><span>HIT!</span></a>
 <h1>ROT<b>IUM</b></h1>
 <div class="sub">Zombie-Survival-Roguelite · Kalter Krieg 1968</div>
+<div class="tape"><span>BALD AUF STEAM</span></div>
 <a class="l main" href="https://store.steampowered.com/app/5838700/ROTIUM/"><span>Auf die Steam-Wunschliste<small>Bald erhältlich · Gratis-Demo zum Start</small></span><span>↗</span></a>
 <a class="l" href="https://discord.gg/6yuVzSg8vg"><span>Discord<small>News, Feedback, Mitspieler finden</small></span><span>↗</span></a>
 <a class="l" href="https://www.tiktok.com/@rotium_game"><span>TikTok<small>@rotium_game</small></span><span>↗</span></a>

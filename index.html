@@ -15,6 +15,8 @@
 <link rel="preload" href="fonts/russo-one.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face { font-family: Russo; src: url(fonts/russo-one.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: Elite; src: url(fonts/special-elite-latin-400-normal.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: Stencil; src: url(fonts/saira-stencil-one-latin-400-normal.woff2) format('woff2'); font-display: swap; }
 @font-face { font-family: Barlow; src: url(fonts/barlow-condensed-latin-400-normal.woff2) format('woff2'); font-weight: 400; font-display: swap; }
 @font-face { font-family: Barlow; src: url(fonts/barlow-condensed-latin-600-normal.woff2) format('woff2'); font-weight: 600; font-display: swap; }
 
@@ -30,7 +32,7 @@
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--asphalt); color: var(--paper); font: 400 20px/1.5 Barlow, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+body { overflow-x: hidden; margin: 0; background: var(--asphalt); color: var(--paper); font: 400 20px/1.5 Barlow, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
 img, video { display: block; max-width: 100%; }
 a { color: inherit; }
 a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
@@ -102,6 +104,10 @@ nav a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 6px
 .duraki h2 { font-size: clamp(56px, 8vw, 110px); }
 .duraki .ru { font-size: 20px; color: #9fc7b3; margin: 10px 0 24px; }
 .duraki .shot { position: relative; rotate: -2deg; }
+.duraki .fan { position: absolute; left: -40px; bottom: -50px; display: flex; }
+.duraki .fan img { width: 92px; margin-left: -34px; border-radius: 8px; box-shadow: 4px 6px 0 rgba(0,0,0,.4); }
+.duraki .fan img:nth-child(1) { rotate: -18deg; } .duraki .fan img:nth-child(2) { rotate: -8deg; translate: 0 -8px; } .duraki .fan img:nth-child(3) { rotate: 3deg; translate: 0 -12px; } .duraki .fan img:nth-child(4) { rotate: 14deg; translate: 0 -6px; }
+.duraki .bito { position: absolute; right: -16px; top: -24px; z-index: 1; font: 400 30px Russo, sans-serif; color: #f3ead7; background: var(--hit); padding: 4px 14px 2px; border: 3px solid #f3ead7; rotate: 8deg; }
 .duraki .shot img { border: 6px solid #f3ead7; box-shadow: 12px 14px 0 rgba(0, 0, 0, .45); }
 .duraki .note { display: inline-block; margin: 6px 0 28px; padding: 4px 12px; background: #f3ead7; color: var(--felt); font-weight: 600; }
 .foes { display: flex; gap: 10px; margin-top: 34px; flex-wrap: wrap; }
@@ -119,6 +125,47 @@ nav a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 6px
 .links a:hover { border-color: var(--gold); }
 footer { border-top: 2px solid #2b2630; padding: 26px 0 40px; font-size: 16px; color: #7f7586; }
 footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+
+
+/* Hero-Hintergrund: Gameplay, unscharf und abgedunkelt */
+.hero .bgvid { position: absolute; inset: -40px; width: calc(100% + 80px); height: calc(100% + 80px); object-fit: cover; filter: blur(18px) saturate(1.2) brightness(.32); z-index: 0; }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: 0; background: linear-gradient(90deg, var(--asphalt) 0%, rgba(23,20,26,.85) 40%, rgba(23,20,26,.25) 100%), linear-gradient(0deg, var(--asphalt) 0%, transparent 30%); }
+.hero::after { z-index: 0; }
+.hero .stamp-file { display: inline-block; font: 400 18px Elite, monospace; color: var(--gold); border: 2px solid var(--gold); padding: 4px 12px 2px; rotate: -2deg; margin-bottom: 26px; opacity: .9; }
+
+/* Absperrband zwischen den Abschnitten */
+.tape-band { position: relative; z-index: 3; height: 0; }
+.tape-band div { position: absolute; left: -5%; width: 110%; top: -34px; rotate: -2deg; overflow: hidden; border-block: 4px solid var(--ink); box-shadow: 0 10px 0 rgba(0,0,0,.35);
+  background: repeating-linear-gradient(-45deg, var(--gold) 0 34px, var(--ink) 34px 68px); }
+.tape-band p { margin: 0; max-width: none; white-space: nowrap; display: flex; width: max-content; }
+.tape-band span { font: 400 26px/1 Stencil, sans-serif; background: var(--gold); color: var(--ink); padding: 14px 26px 12px; margin: 0 40px; letter-spacing: .06em; }
+@media (prefers-reduced-motion: no-preference) { .tape-band p { animation: ticker 38s linear infinite; } }
+@keyframes ticker { to { translate: -50% 0; } }
+
+/* Polaroids mit Klebeband */
+.polas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; padding: 30px 0 100px; }
+.pola { background: var(--paper); color: var(--ink); padding: 12px 12px 18px; box-shadow: 10px 12px 0 rgba(0,0,0,.55); position: relative; margin: 0; }
+.pola:nth-child(1) { rotate: -2.5deg; } .pola:nth-child(2) { rotate: 1.5deg; translate: 0 26px; } .pola:nth-child(3) { rotate: -1deg; }
+.pola img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.pola figcaption { font: 400 21px/1.25 Elite, monospace; margin-top: 14px; }
+.pola figcaption small { display: block; font: 400 17px/1.4 Barlow, sans-serif; color: #5b5048; margin-top: 6px; }
+.pola::before { content: ""; position: absolute; top: -14px; left: 50%; width: 110px; height: 30px; translate: -50% 0; rotate: 3deg; background: rgba(232,181,69,.75); }
+.lineup { position: relative; margin: 0 0 0; }
+.lineup img { width: 100%; height: auto; max-height: 600px; object-fit: cover; object-position: center 35%; }
+.lineup::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, var(--ink) 0%, transparent 25%, transparent 70%, var(--ink) 100%); }
+.lineup figcaption { position: absolute; z-index: 1; right: 5vw; bottom: 10%; font: 400 clamp(28px, 4vw, 52px)/1 Russo, sans-serif; text-align: right; text-shadow: 4px 4px 0 var(--ink); }
+.lineup figcaption small { display: block; font: 600 20px Barlow, sans-serif; color: var(--gold); margin-top: 8px; text-shadow: none; }
+
+/* Studio als Akte */
+.dossier { position: relative; background: var(--paper); color: var(--ink); padding: 34px 34px 30px; rotate: -1deg; box-shadow: 12px 14px 0 var(--ink); }
+.dossier::before { content: "Akte · Hitbox Hooligans"; position: absolute; top: -30px; left: 22px; font: 400 16px Elite, monospace; background: #d9c9a8; padding: 6px 16px 4px; border-radius: 6px 6px 0 0; }
+.dossier h2 { color: var(--ink); }
+.dossier p { color: #3b332e; }
+.dossier .crew { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+.dossier .crew span { font: 400 17px Elite, monospace; border: 2px solid var(--ink); padding: 4px 10px 2px; }
+.dossier .seal { position: absolute; right: 24px; top: 20px; font: 400 15px Elite, monospace; color: var(--hit); border: 2px solid var(--hit); padding: 6px 10px 4px; rotate: 8deg; }
+.links a { background: var(--asphalt-2); }
+@media (max-width: 860px) { .polas { grid-template-columns: 1fr; gap: 50px; } .pola:nth-child(2) { translate: 0; } }
 
 @media (max-width: 860px) {
   nav { display: none; }
@@ -148,8 +195,10 @@ footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wr
 
 <main>
 <section class="hero">
+  <video class="bgvid" src="img/hh/loop.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
   <div class="wrap">
     <div>
+      <div class="stamp-file">Indie-Studio · gegründet 2026</div>
       <h1>Wir bauen Spiele, <span>die nach Ärger riechen.</span></h1>
       <p class="lead">Hitbox Hooligans ist ein kleines Indie-Studio. Unser erstes Spiel ROTIUM kommt bald auf Steam: zwanzig Wellen Zombies, Kalter Krieg, und am Ende ein Helikopter, falls du noch lebst.</p>
       <div class="cta">
@@ -168,6 +217,8 @@ footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wr
     </figure>
   </div>
 </section>
+
+<div class="tape-band" aria-hidden="true"><div><p><span>ROTIUM · BALD AUF STEAM</span><span>JETZT AUF DIE WUNSCHLISTE</span><span>20 WELLEN · 1 HELIKOPTER</span><span>GRATIS-DEMO ZUM START</span><span>KOOP ZU ZWEIT</span><span>ROTIUM · BALD AUF STEAM</span><span>JETZT AUF DIE WUNSCHLISTE</span><span>20 WELLEN · 1 HELIKOPTER</span><span>GRATIS-DEMO ZUM START</span><span>KOOP ZU ZWEIT</span></p></div></div>
 
 <section class="rotium" id="rotium">
   <div class="band" role="img" aria-label="ROTIUM: die Horde unter rotem Himmel"><h2>ROT<b>IUM</b></h2></div>
@@ -192,6 +243,12 @@ footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wr
       <img src="img/hh/03_atomwueste_schwarzes_loch.jpg" alt="Schwarzes Loch in der Atomwüste" loading="lazy">
     </div>
   </div>
+  <figure class="lineup"><img src="img/rotium/shot-lineup.jpg" alt="Die spielbaren Figuren von ROTIUM nebeneinander" loading="lazy"><figcaption>25 Figuren, jede spielt anders<small>Vom Soldaten bis zur Oma mit Stricknadeln</small></figcaption></figure>
+  <div class="wrap polas">
+    <figure class="pola"><img src="img/rotium/map-city.jpg" alt="Die Stadt Grauheim voller Zombies" loading="lazy"><figcaption>Die Horde wächst<small>Jede Welle bringt mehr und schnellere Zombies. Ab Welle 10 wird es eng.</small></figcaption></figure>
+    <figure class="pola"><img src="img/hh/05_boss_nahkampf.jpg" alt="Nahkampf gegen einen Boss" loading="lazy"><figcaption>Geheime Bosse<small>Auf jeder Karte wartet einer, der nicht in den Akten steht.</small></figcaption></figure>
+    <figure class="pola"><img src="img/rotium/shot-tesla.jpg" alt="Tesla-Waffe gegen die Horde" loading="lazy"><figcaption>Waffen weiterentwickeln<small>Aus der Pistole wird Tesla, Kreissäge oder Schlimmeres.</small></figcaption></figure>
+  </div>
 </section>
 
 <section class="duraki" id="duraki">
@@ -213,15 +270,18 @@ footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wr
         <img src="img/duraki/p_giant.webp" alt="Der Riese" title="Der Riese" loading="lazy">
       </div>
     </div>
-    <div class="shot"><img src="img/duraki/duell.jpg" alt="DURAKI: Duell gegen die Wölfin am Kartentisch" loading="lazy"></div>
+    <div class="shot"><span class="bito" lang="ru" aria-hidden="true">БИТО</span><img src="img/duraki/duell.jpg" alt="DURAKI: Duell gegen die Wölfin am Kartentisch" loading="lazy">
+      <div class="fan" aria-hidden="true"><img src="img/duraki/k_zar.webp" alt=""><img src="img/duraki/k_koenig.webp" alt=""><img src="img/duraki/k_dame.webp" alt=""><img src="img/duraki/k_ass.webp" alt=""></div></div>
   </div>
 </section>
 
 <section class="studio" id="studio">
   <div class="wrap">
-    <div>
+    <div class="dossier">
+      <span class="seal">Vertraulich</span>
       <h2>Hitbox Hooligans <span>ist klein.</span></h2>
       <p style="margin-top:22px">Hinter dem Studio stecken beydo7, Florry7 und Leon. Wir bauen die Spiele, die wir selbst gern spielen würden, und zeigen den Weg dahin offen: Devlogs auf YouTube, Clips auf TikTok, und im Discord kannst du jede neue Version als Erster testen.</p>
+      <div class="crew"><span>beydo7</span><span>Florry7</span><span>Leon</span></div>
     </div>
     <div class="links">
       <a href="https://discord.gg/6yuVzSg8vg">Discord<span>News, Feedback, Mitspieler</span></a>
